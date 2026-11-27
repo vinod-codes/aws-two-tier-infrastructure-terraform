@@ -1,5 +1,10 @@
 # Two-Tier AWS Infrastructure with Terraform
 
+![Terraform](https://img.shields.io/badge/terraform-%3E%3D1.5.0-7B42BC?logo=terraform&logoColor=white)
+![AWS provider](https://img.shields.io/badge/AWS%20provider-%7E%3E%205.0-FF9900?logo=amazonaws&logoColor=white)
+![Validate](https://img.shields.io/badge/terraform%20validate-passing-brightgreen)
+![Status](https://img.shields.io/badge/status-not%20deployed-yellow)
+
 A production-style two-tier web application on AWS, built entirely with
 Terraform: a public web tier behind an Application Load Balancer, and a
 private database tier running Amazon Aurora MySQL. The stack is split
@@ -8,7 +13,8 @@ on its own.
 
 > **Status: not deployed.** The code has been validated locally with
 > `terraform fmt`, `terraform init -backend=false` and
-> `terraform validate`. No AWS resources have been created and no
+> `terraform validate` (Terraform 1.9.8, AWS provider 5.100.0, checked
+> 27 November 2026). No AWS resources have been created and no
 > `terraform apply` has been run from this project. The cost figures
 > below are estimates for a real deployment.
 
@@ -102,6 +108,8 @@ database. The database can never be reached directly from the internet.
 |   |   `-- deploy.sh               # User data: installs nginx + demo site
 |   |-- aws-waf-cdn-acm-route53/    # Optional: WAF, CloudFront, ACM, Route 53
 |   `-- monitoring/                 # CloudWatch alarms + SNS topic
+|-- docs/
+|   `-- screenshots/                # Real terminal output as SVG
 `-- README.md
 ```
 
@@ -191,6 +199,30 @@ Expect: the ALB DNS name loads the demo page, both targets are
 healthy, and the ASG shows 2 instances in service. If a target is
 unhealthy, the most common cause is the user data script still running
 (`deploy.sh` installs nginx and downloads the demo template).
+
+## Screenshots
+
+Real terminal output from local runs on 27 November 2026 — no
+`terraform plan` or `apply` has been run (no AWS credentials here),
+and there are no AWS console screenshots for the same reason. The
+screenshots below are rendered from the verbatim output of the
+commands shown.
+
+### Version and formatting
+
+![terraform version and fmt check](docs/screenshots/terraform-version-fmt.svg)
+
+### Validation — root configuration
+
+![terraform validate](docs/screenshots/terraform-validate.svg)
+
+### Validation — every module
+
+![terraform validate in all 8 modules](docs/screenshots/terraform-validate-modules.svg)
+
+### Module files and variable count
+
+![module file tree and variable count](docs/screenshots/module-tree.svg)
 
 ## Monitoring
 
