@@ -8,6 +8,11 @@ output "alb_dns_name" {
   value       = module.alb.alb_dns_name
 }
 
+output "target_group_arn" {
+  description = "ARN of the ALB target group, for health checks with the AWS CLI."
+  value       = module.alb.target_group_arn
+}
+
 output "asg_name" {
   description = "Name of the Auto Scaling Group running the web tier."
   value       = module.autoscaling.asg_name

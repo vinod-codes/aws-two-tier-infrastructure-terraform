@@ -116,7 +116,8 @@ database. The database can never be reached directly from the internet.
   from the ALB security group**. The database group allows MySQL 3306
   **only from the web tier group**. No SSH port is opened anywhere;
   instances are managed through SSM Session Manager.
-- **aws-rds** — an Aurora MySQL cluster (`8.0.mysql_aurora.3.02.2`)
+- **aws-rds** — an Aurora MySQL cluster (`8.0.mysql_aurora.3.10.6`,
+  the LTS release)
   with a writer and one read replica on `db.t3.medium`, storage
   encrypted, 7-day backups, in the private subnets.
 - **alb-tg** — the Application Load Balancer, its target group
@@ -245,7 +246,7 @@ unhealthy, the most common cause is the user data script still running
 (~$33 saved, but you lose AZ redundancy), remove the read replica
 (~$60 saved), or stop after a short test run and destroy everything.
 The reference project used `db.r5.large` instances, which would have
-cost roughly $300+/month for the database alone — this project uses
+cost roughly $420/month for the database alone — this project uses
 `db.t3.medium` instead.
 
 ## Resource destruction
@@ -313,6 +314,17 @@ from its README, and this README is original.
 14. **Added** — typed variables with descriptions everywhere, outputs
     for the VPC/ALB/RDS/ASG, a monitoring module (CloudWatch alarms +
     SNS), `.gitignore`, and this README.
+15. **Aurora engine version** — the reference pinned
+    `8.0.mysql_aurora.3.02.2`, which Amazon RDS no longer supports
+    (an `apply` with it fails). Updated to `8.0.mysql_aurora.3.10.6`,
+    the Aurora MySQL LTS release, supported until 30 April 2028.
+16. **Missing output** — the Verification section used
+    `terraform output -raw target_group_arn`, but no such output
+    existed. Added `target_group_arn` to `outputs.tf`.
+17. **User data cleanup** — `deploy.sh` installed a local MySQL
+    server on the web tier (pointless: the database is Aurora) and
+    ran a full OS upgrade on every instance launch. Both removed;
+    the script now installs nginx and the demo site only.
 
 Known limitations: the subnets are pinned to `us-east-1a`/`us-east-1b`
 (change them in `modules/aws-vpc/main.tf` for another region), the

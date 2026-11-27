@@ -7,9 +7,12 @@ resource "aws_db_subnet_group" "db_subnet_group" {
 
 # Creating Aurora RDS Cluster, username and password used only for practice, otherwise follow DevOps best practices to keep it secret
 resource "aws_rds_cluster" "aurora_cluster" {
-  cluster_identifier      = "aurora-cluster"
-  engine                  = "aurora-mysql"
-  engine_version          = "8.0.mysql_aurora.3.02.2"
+  cluster_identifier = "aurora-cluster"
+  engine             = "aurora-mysql"
+  # 8.0.mysql_aurora.3.02.2 (used in the reference) is no longer
+  # supported by Amazon RDS. 3.10 is the Aurora MySQL LTS release,
+  # supported until 30 April 2028 (MySQL 8.0.42 compatible).
+  engine_version          = "8.0.mysql_aurora.3.10.6"
   master_username         = var.rds-username
   master_password         = var.rds-pwd
   backup_retention_period = 7
@@ -30,7 +33,8 @@ resource "aws_rds_cluster" "aurora_cluster" {
 resource "aws_rds_cluster_instance" "primary_instance" {
   cluster_identifier = aws_rds_cluster.aurora_cluster.id
   identifier         = "primary-instance"
-  # FIX: the reference used db.r5.large (~$150-190/month per instance).
+  # FIX: the reference used db.r5.large (~$212/month per instance,
+  # ~$420/month for writer + replica).
   # db.t3.medium keeps the same Aurora architecture at roughly a third of
   # the cost. See README "Estimated AWS Costs".
   instance_class = "db.t3.medium"
