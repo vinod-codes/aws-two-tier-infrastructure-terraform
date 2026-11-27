@@ -330,7 +330,7 @@ from its README, and this README is original.
    routes through NAT Gateway 2.
 8. **Database not encrypted** — added `storage_encrypted = true` to
    the Aurora cluster.
-9. **Cost trap** — the reference used `db.r5.large` (~$150-190/month
+9. **Cost trap** — the reference used `db.r5.large` (~$212/month
    per instance). Changed to `db.t3.medium`.
 10. **Domain module made optional** — Route 53 / CloudFront / WAF /
     ACM now only runs when `ENABLE-CDN-WAF = true`. The reference
