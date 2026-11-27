@@ -1,0 +1,14 @@
+output "alb_dns_name" {
+  description = "DNS name of the Application Load Balancer."
+  value       = aws_lb.web-elb.dns_name
+}
+
+output "alb_arn" {
+  description = "ARN of the Application Load Balancer."
+  value       = aws_lb.web-elb.arn
+}
+
+output "target_group_arn" {
+  description = "ARN of the web target group."
+  value       = aws_lb_target_group.web-tg.arn
+}

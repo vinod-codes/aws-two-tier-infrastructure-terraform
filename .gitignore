@@ -1,0 +1,19 @@
+# Terraform state and working files
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Variable files with real values (example file is committed, real ones are not)
+*.tfvars
+!terraform.tfvars.example
+
+# Override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Local test / validation scratch
+.terraform-plugin-cache/

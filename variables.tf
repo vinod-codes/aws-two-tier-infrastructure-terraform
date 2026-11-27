@@ -1,0 +1,253 @@
+# Variable names keep the reference project's UPPER-CASE style so the
+# copied modules work unchanged. Every variable has a type and a
+# description. Defaults match the reference project's example values.
+# The database password (RDS-PWD) has no default on purpose: it must be
+# supplied in terraform.tfvars, never committed.
+
+# General
+variable "AWS-REGION" {
+  description = "AWS region where all resources are created."
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "ENABLE-CDN-WAF" {
+  description = "Create the Route 53 + CloudFront + WAF + ACM resources. Requires a real registered domain with a Route 53 hosted zone in this account. Off by default so the core two-tier stack works without a domain."
+  type        = bool
+  default     = false
+}
+
+variable "ALARM-EMAIL" {
+  description = "Email address for CloudWatch alarm notifications. Leave empty to skip the email subscription."
+  type        = string
+  default     = ""
+}
+
+# VPC
+variable "VPC-NAME" {
+  description = "Name tag for the VPC."
+  type        = string
+  default     = "Two-Tier-VPC"
+}
+
+variable "VPC-CIDR" {
+  description = "CIDR block for the VPC."
+  type        = string
+  default     = "10.0.0.0/16"
+}
+
+variable "IGW-NAME" {
+  description = "Name tag for the Internet Gateway."
+  type        = string
+  default     = "Two-Tier-Internet-Gateway"
+}
+
+variable "PUBLIC-CIDR1" {
+  description = "CIDR block for public subnet 1 (us-east-1a)."
+  type        = string
+  default     = "10.0.1.0/24"
+}
+
+variable "PUBLIC-SUBNET1" {
+  description = "Name tag for public subnet 1."
+  type        = string
+  default     = "Two-Tier-Public-Subnet1"
+}
+
+variable "PUBLIC-CIDR2" {
+  description = "CIDR block for public subnet 2 (us-east-1b)."
+  type        = string
+  default     = "10.0.2.0/24"
+}
+
+variable "PUBLIC-SUBNET2" {
+  description = "Name tag for public subnet 2."
+  type        = string
+  default     = "Two-Tier-Public-Subnet2"
+}
+
+variable "PRIVATE-CIDR1" {
+  description = "CIDR block for private subnet 1 (us-east-1a)."
+  type        = string
+  default     = "10.0.3.0/24"
+}
+
+variable "PRIVATE-SUBNET1" {
+  description = "Name tag for private subnet 1."
+  type        = string
+  default     = "Two-Tier-Private-Subnet1"
+}
+
+variable "PRIVATE-CIDR2" {
+  description = "CIDR block for private subnet 2 (us-east-1b)."
+  type        = string
+  default     = "10.0.4.0/24"
+}
+
+variable "PRIVATE-SUBNET2" {
+  description = "Name tag for private subnet 2."
+  type        = string
+  default     = "Two-Tier-Private-Subnet2"
+}
+
+variable "EIP-NAME1" {
+  description = "Name tag for the Elastic IP of NAT Gateway 1."
+  type        = string
+  default     = "Two-Tier-Elastic-IP1"
+}
+
+variable "EIP-NAME2" {
+  description = "Name tag for the Elastic IP of NAT Gateway 2."
+  type        = string
+  default     = "Two-Tier-Elastic-IP2"
+}
+
+variable "NGW-NAME1" {
+  description = "Name tag for NAT Gateway 1."
+  type        = string
+  default     = "Two-Tier-NAT1"
+}
+
+variable "NGW-NAME2" {
+  description = "Name tag for NAT Gateway 2."
+  type        = string
+  default     = "Two-Tier-NAT2"
+}
+
+variable "PUBLIC-RT-NAME1" {
+  description = "Name tag for public route table 1."
+  type        = string
+  default     = "Two-Tier-Public-Route-Table1"
+}
+
+variable "PUBLIC-RT-NAME2" {
+  description = "Name tag for public route table 2."
+  type        = string
+  default     = "Two-Tier-Public-Route-Table2"
+}
+
+variable "PRIVATE-RT-NAME1" {
+  description = "Name tag for private route table 1."
+  type        = string
+  default     = "Two-Tier-Private-Route-Table1"
+}
+
+variable "PRIVATE-RT-NAME2" {
+  description = "Name tag for private route table 2."
+  type        = string
+  default     = "Two-Tier-Private-Route-Table2"
+}
+
+# Security groups
+variable "ALB-SG-NAME" {
+  description = "Name tag for the load balancer security group."
+  type        = string
+  default     = "Two-Tier-alb-sg"
+}
+
+variable "WEB-SG-NAME" {
+  description = "Name tag for the web tier security group."
+  type        = string
+  default     = "Two-Tier-web-sg"
+}
+
+variable "DB-SG-NAME" {
+  description = "Name tag for the database security group."
+  type        = string
+  default     = "Two-Tier-db-sg"
+}
+
+# RDS
+variable "SG-NAME" {
+  description = "Name for the DB subnet group."
+  type        = string
+  default     = "two-tier-rds-sg"
+}
+
+variable "RDS-USERNAME" {
+  description = "Master username for the Aurora cluster."
+  type        = string
+  default     = "admin"
+}
+
+variable "RDS-PWD" {
+  description = "Master password for the Aurora cluster. Supply it in terraform.tfvars or with TF_VAR_RDS-PWD. Never commit a real value."
+  type        = string
+  sensitive   = true
+}
+
+variable "DB-NAME" {
+  description = "Name of the initial database created on the Aurora cluster."
+  type        = string
+  default     = "mydb"
+}
+
+variable "RDS-NAME" {
+  description = "Name tag for the Aurora cluster."
+  type        = string
+  default     = "Two-Tier-RDS"
+}
+
+# Load balancer
+variable "TG-NAME" {
+  description = "Name of the ALB target group."
+  type        = string
+  default     = "Web-TG"
+}
+
+variable "ALB-NAME" {
+  description = "Name of the Application Load Balancer."
+  type        = string
+  default     = "Web-elb"
+}
+
+# IAM
+variable "IAM-ROLE" {
+  description = "Name of the IAM role for the EC2 instances (SSM access)."
+  type        = string
+  default     = "iam-role-for-ec2-SSM"
+}
+
+variable "IAM-POLICY" {
+  description = "Name of the IAM policy attached to the EC2 role."
+  type        = string
+  default     = "iam-policy-for-ec2-SSM"
+}
+
+variable "INSTANCE-PROFILE-NAME" {
+  description = "Name of the IAM instance profile attached to the EC2 instances."
+  type        = string
+  default     = "iam-instance-profile-for-ec2-SSM"
+}
+
+# Auto Scaling
+variable "LAUNCH-TEMPLATE-NAME" {
+  description = "Name of the launch template for the web tier."
+  type        = string
+  default     = "Web-template"
+}
+
+variable "ASG-NAME" {
+  description = "Name of the Auto Scaling Group."
+  type        = string
+  default     = "Two-Tier-ASG"
+}
+
+# CloudFront / Route 53 / WAF (only used when ENABLE-CDN-WAF is true)
+variable "DOMAIN-NAME" {
+  description = "Registered domain name for CloudFront, ACM and Route 53. Only used when ENABLE-CDN-WAF is true. Must have a Route 53 hosted zone in this account."
+  type        = string
+  default     = ""
+}
+
+variable "CDN-NAME" {
+  description = "Name tag for the CloudFront distribution."
+  type        = string
+  default     = "Two-Tier-CDN"
+}
+
+variable "WEB-ACL-NAME" {
+  description = "Name of the WAF web ACL attached to CloudFront."
+  type        = string
+  default     = "Two-Tier-WAF"
+}

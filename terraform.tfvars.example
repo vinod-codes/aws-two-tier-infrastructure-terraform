@@ -1,0 +1,36 @@
+# Copy this file to terraform.tfvars and fill in your own values:
+#   cp terraform.tfvars.example terraform.tfvars
+# terraform.tfvars is gitignored. Never commit a file with a real password.
+#
+# Most values already have defaults in variables.tf; only RDS-PWD is
+# required. The domain variables are only needed when ENABLE-CDN-WAF is
+# set to true (see README).
+
+# Required: a strong password for the Aurora master user.
+# Use at least 8 characters, with upper/lower case, a number and a symbol.
+RDS-PWD = "CHANGE_ME_TO_A_STRONG_PASSWORD"
+
+# Region (default: us-east-1). Subnets in the VPC module are pinned to
+# us-east-1a and us-east-1b, so change the AZs in modules/aws-vpc/main.tf
+# if you use another region.
+# AWS-REGION = "us-east-1"
+
+# Email for CloudWatch alarm notifications (leave empty to skip).
+# ALARM-EMAIL = "you@example.com"
+
+# Optional CDN/WAF stack. Only set these if you own a domain with a
+# Route 53 hosted zone in this account.
+# ENABLE-CDN-WAF = false
+# DOMAIN-NAME    = "example.com"
+# CDN-NAME       = "Two-Tier-CDN"
+# WEB-ACL-NAME   = "Two-Tier-WAF"
+
+# The remaining values have defaults in variables.tf. Uncomment and
+# change them if you want different names or CIDRs.
+# VPC-NAME    = "Two-Tier-VPC"
+# VPC-CIDR    = "10.0.0.0/16"
+# RDS-USERNAME = "admin"
+# DB-NAME      = "mydb"
+# ALB-NAME     = "Web-elb"
+# TG-NAME      = "Web-TG"
+# ASG-NAME     = "Two-Tier-ASG"
