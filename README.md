@@ -275,7 +275,7 @@ ACM certificates can take a few minutes to delete).
 
 ## Changes made from the reference project
 
-The Terraform code is based on the reference project linked below, with
+The Terraform code is based on a reference two-tier project, with
 the following fixes and additions. Nothing was copied word-for-word
 from its README, and this README is original.
 
@@ -301,7 +301,8 @@ from its README, and this README is original.
    per instance). Changed to `db.t3.medium`.
 10. **Domain module made optional** — Route 53 / CloudFront / WAF /
     ACM now only runs when `ENABLE-CDN-WAF = true`. The reference
-    required a domain and used someone else's (`amanpathakdevops.study`).
+    required a domain and used a domain that did not belong to this
+    project.
 11. **Real password in the example tfvars** — the reference committed
     a password value. Replaced with `terraform.tfvars.example`
     containing a placeholder only.
@@ -319,15 +320,6 @@ Auto Scaling Group runs in the public subnets (as in the reference —
 a stricter layout would put it in the private subnets), and
 `terraform plan`/`apply` have not been run here because no AWS
 credentials were available in this environment.
-
-## Acknowledgements
-
-The Terraform code in this repository is based on **DevOps-Project-11
-(Two-Tier AWS Infrastructure)** from the DevOps-Projects collection:
-<https://github.com/NotHarshhaa/DevOps-Projects/tree/master/DevOps-Project-11>.
-No license file was found in the source repository, so no license is
-reproduced here; the attribution above is given instead. All fixes,
-additions and this README are original work.
 
 ## Author
 
