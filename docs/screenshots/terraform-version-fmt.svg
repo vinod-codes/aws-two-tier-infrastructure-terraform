@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="246" viewBox="0 0 560 246" role="img" aria-label="terraform — version &amp; fmt check">
+<rect width="560" height="246" rx="10" fill="#0d1117"/>
+<rect width="560" height="36" rx="10" fill="#161b22"/>
+<rect y="26" width="560" height="10" fill="#161b22"/>
+<circle cx="24" cy="18" r="6" fill="#ff5f56"/>
+<circle cx="42" cy="18" r="6" fill="#ffbd2e"/>
+<circle cx="60" cy="18" r="6" fill="#27c93f"/>
+<text x="280" y="23" font-family="monospace" font-size="13" fill="#8b949e" text-anchor="middle">terraform — version &amp; fmt check</text>
+<text font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14">
+<tspan x="18" y="56" fill="#58a6ff" font-weight="bold">$&#160;terraform&#160;version</tspan>
+<tspan x="18" y="78" fill="#c9d1d9">Terraform&#160;v1.9.8</tspan>
+<tspan x="18" y="100" fill="#c9d1d9">on&#160;linux_amd64</tspan>
+<tspan x="18" y="122" fill="#c9d1d9">+&#160;provider&#160;registry.terraform.io/hashicorp/aws&#160;v5.100.0</tspan>
+<tspan x="18" y="144" fill="#c9d1d9"></tspan>
+<tspan x="18" y="166" fill="#c9d1d9"></tspan>
+<tspan x="18" y="188" fill="#58a6ff" font-weight="bold">$&#160;terraform&#160;fmt&#160;-check&#160;-recursive</tspan>
+<tspan x="18" y="210" fill="#c9d1d9">exit&#160;code:&#160;0</tspan>
+</text>
+</svg>

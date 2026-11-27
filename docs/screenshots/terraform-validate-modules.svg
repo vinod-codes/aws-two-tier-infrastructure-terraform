@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="730" viewBox="0 0 560 730" role="img" aria-label="terraform — validate every module">
+<rect width="560" height="730" rx="10" fill="#0d1117"/>
+<rect width="560" height="36" rx="10" fill="#161b22"/>
+<rect y="26" width="560" height="10" fill="#161b22"/>
+<circle cx="24" cy="18" r="6" fill="#ff5f56"/>
+<circle cx="42" cy="18" r="6" fill="#ffbd2e"/>
+<circle cx="60" cy="18" r="6" fill="#27c93f"/>
+<text x="280" y="23" font-family="monospace" font-size="13" fill="#8b949e" text-anchor="middle">terraform — validate every module</text>
+<text font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14">
+<tspan x="18" y="56" fill="#58a6ff" font-weight="bold">$&#160;cd&#160;modules/aws-vpc&#160;&amp;&amp;&#160;terraform&#160;validate</tspan>
+<tspan x="18" y="78" fill="#3fb950">Success!&#160;The&#160;configuration&#160;is&#160;valid.</tspan>
+<tspan x="18" y="100" fill="#c9d1d9"></tspan>
+<tspan x="18" y="122" fill="#c9d1d9"></tspan>
+<tspan x="18" y="144" fill="#58a6ff" font-weight="bold">$&#160;cd&#160;modules/security-group&#160;&amp;&amp;&#160;terraform&#160;validate</tspan>
+<tspan x="18" y="166" fill="#3fb950">Success!&#160;The&#160;configuration&#160;is&#160;valid.</tspan>
+<tspan x="18" y="188" fill="#c9d1d9"></tspan>
+<tspan x="18" y="210" fill="#c9d1d9"></tspan>
+<tspan x="18" y="232" fill="#58a6ff" font-weight="bold">$&#160;cd&#160;modules/aws-rds&#160;&amp;&amp;&#160;terraform&#160;validate</tspan>
+<tspan x="18" y="254" fill="#3fb950">Success!&#160;The&#160;configuration&#160;is&#160;valid.</tspan>
+<tspan x="18" y="276" fill="#c9d1d9"></tspan>
+<tspan x="18" y="298" fill="#c9d1d9"></tspan>
+<tspan x="18" y="320" fill="#58a6ff" font-weight="bold">$&#160;cd&#160;modules/alb-tg&#160;&amp;&amp;&#160;terraform&#160;validate</tspan>
+<tspan x="18" y="342" fill="#3fb950">Success!&#160;The&#160;configuration&#160;is&#160;valid.</tspan>
+<tspan x="18" y="364" fill="#c9d1d9"></tspan>
+<tspan x="18" y="386" fill="#c9d1d9"></tspan>
+<tspan x="18" y="408" fill="#58a6ff" font-weight="bold">$&#160;cd&#160;modules/aws-iam&#160;&amp;&amp;&#160;terraform&#160;validate</tspan>
+<tspan x="18" y="430" fill="#3fb950">Success!&#160;The&#160;configuration&#160;is&#160;valid.</tspan>
+<tspan x="18" y="452" fill="#c9d1d9"></tspan>
+<tspan x="18" y="474" fill="#c9d1d9"></tspan>
+<tspan x="18" y="496" fill="#58a6ff" font-weight="bold">$&#160;cd&#160;modules/aws-autoscaling&#160;&amp;&amp;&#160;terraform&#160;validate</tspan>
+<tspan x="18" y="518" fill="#3fb950">Success!&#160;The&#160;configuration&#160;is&#160;valid.</tspan>
+<tspan x="18" y="540" fill="#c9d1d9"></tspan>
+<tspan x="18" y="562" fill="#c9d1d9"></tspan>
+<tspan x="18" y="584" fill="#58a6ff" font-weight="bold">$&#160;cd&#160;modules/aws-waf-cdn-acm-route53&#160;&amp;&amp;&#160;terraform&#160;validate</tspan>
+<tspan x="18" y="606" fill="#3fb950">Success!&#160;The&#160;configuration&#160;is&#160;valid.</tspan>
+<tspan x="18" y="628" fill="#c9d1d9"></tspan>
+<tspan x="18" y="650" fill="#c9d1d9"></tspan>
+<tspan x="18" y="672" fill="#58a6ff" font-weight="bold">$&#160;cd&#160;modules/monitoring&#160;&amp;&amp;&#160;terraform&#160;validate</tspan>
+<tspan x="18" y="694" fill="#3fb950">Success!&#160;The&#160;configuration&#160;is&#160;valid.</tspan>
+</text>
+</svg>

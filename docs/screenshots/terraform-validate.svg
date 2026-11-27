@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="114" viewBox="0 0 560 114" role="img" aria-label="terraform — validate">
+<rect width="560" height="114" rx="10" fill="#0d1117"/>
+<rect width="560" height="36" rx="10" fill="#161b22"/>
+<rect y="26" width="560" height="10" fill="#161b22"/>
+<circle cx="24" cy="18" r="6" fill="#ff5f56"/>
+<circle cx="42" cy="18" r="6" fill="#ffbd2e"/>
+<circle cx="60" cy="18" r="6" fill="#27c93f"/>
+<text x="280" y="23" font-family="monospace" font-size="13" fill="#8b949e" text-anchor="middle">terraform — validate</text>
+<text font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14">
+<tspan x="18" y="56" fill="#58a6ff" font-weight="bold">$&#160;terraform&#160;validate</tspan>
+<tspan x="18" y="78" fill="#3fb950">Success!&#160;The&#160;configuration&#160;is&#160;valid.</tspan>
+</text>
+</svg>
