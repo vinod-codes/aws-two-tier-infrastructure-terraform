@@ -210,7 +210,7 @@ unhealthy, the most common cause is the user data script still running
 
 ## Screenshots
 
-Real terminal output from local runs on 27 November 2026 — no
+Real terminal output from local runs on 28 November 2026 — no
 `terraform plan` or `apply` has been run (no AWS credentials here),
 and there are no AWS console screenshots for the same reason. The
 screenshots below are rendered from the verbatim output of the

@@ -8,7 +8,7 @@
 <text x="280" y="23" font-family="monospace" font-size="13" fill="#8b949e" text-anchor="middle">terraform — version &amp; fmt check</text>
 <text font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14">
 <tspan x="18" y="56" fill="#58a6ff" font-weight="bold">$&#160;terraform&#160;version</tspan>
-<tspan x="18" y="78" fill="#c9d1d9">Terraform&#160;v1.9.8</tspan>
+<tspan x="18" y="78" fill="#c9d1d9">Terraform&#160;v1.17.2</tspan>
 <tspan x="18" y="100" fill="#c9d1d9">on&#160;linux_amd64</tspan>
 <tspan x="18" y="122" fill="#c9d1d9">+&#160;provider&#160;registry.terraform.io/hashicorp/aws&#160;v5.100.0</tspan>
 <tspan x="18" y="144" fill="#c9d1d9"></tspan>
