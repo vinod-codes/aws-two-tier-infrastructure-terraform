@@ -298,7 +298,7 @@ ACM certificates can take a few minutes to delete).
 
 | Problem | Likely cause and fix |
 | --- | --- |
-| `terraform init` fails on the backend | You are using the commented S3 backend without a bucket. Keep the local backend unless you created the bucket and lock table first. |
+| `terraform init` fails on the backend | You are using the commented S3 backend without a bucket. Keep the local backend unless you created the bucket first. State locking uses the S3 native lockfile (`use_lockfile = true`); do not create a DynamoDB lock table — that method is deprecated. |
 | `InvalidParameterValue` on the target group / ALB | ALB and target group names must be unique per account and region. Change `ALB-NAME` / `TG-NAME`. |
 | Plan fails in `aws-waf-cdn-acm-route53` | The module needs a real domain with a Route 53 hosted zone. Leave `ENABLE-CDN-WAF = false` unless you have one. |
 | Instances never become healthy | `deploy.sh` is still running, or the web security group is not attached. Check the instance's system log in the console and the target health reason. |
