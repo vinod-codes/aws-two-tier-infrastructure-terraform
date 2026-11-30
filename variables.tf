@@ -168,12 +168,22 @@ variable "RDS-USERNAME" {
   description = "Master username for the Aurora cluster."
   type        = string
   default     = "admin"
+
+  validation {
+    condition     = can(regex("^[a-zA-Z][a-zA-Z0-9]{0,15}$", var.RDS-USERNAME))
+    error_message = "RDS-USERNAME must start with a letter and be 1-16 alphanumeric characters (Aurora MySQL requirement)."
+  }
 }
 
 variable "RDS-PWD" {
   description = "Master password for the Aurora cluster. Supply it in terraform.tfvars or with TF_VAR_RDS-PWD. Never commit a real value."
   type        = string
   sensitive   = true
+
+  validation {
+    condition     = length(var.RDS-PWD) >= 8 && length(var.RDS-PWD) <= 41
+    error_message = "RDS-PWD must be 8-41 characters (Aurora MySQL requirement). A bad password fails the apply after ~15 minutes of cluster creation, so it is checked here instead."
+  }
 }
 
 variable "DB-NAME" {
