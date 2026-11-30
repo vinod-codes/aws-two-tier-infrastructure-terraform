@@ -14,13 +14,13 @@ on its own.
 > **Status: not deployed.** The code has been validated locally with
 > `terraform fmt`, `terraform init -backend=false` and
 > `terraform validate` (Terraform 1.17.2, AWS provider
-> 5.100.0, checked 29 November 2026; also validated with Terraform
+> 5.100.0, checked 30 November 2026; also validated with Terraform
 > 1.9.8 on 28 November 2026). No AWS resources have been
 > created and no `terraform apply` has been run from this project.
 > The cost figures below are estimates for a real deployment.
 
 > **Provider version note:** AWS provider 6.x is the current major
-> line (latest 6.74.0, 23 November 2026; 6.0 went GA on 18 June 2025)
+> line (latest 6.74.0, re-checked 30 November 2026; 6.0 went GA on 18 June 2025)
 > and 5.x now receives security fixes only. This project deliberately
 > stays on `~> 5.0` (5.100.0) for now: the 6.x upgrade has breaking
 > changes and cannot be verified here without running a plan against
@@ -366,6 +366,18 @@ from its README, and this README is original.
     server on the web tier (pointless: the database is Aurora) and
     ran a full OS upgrade on every instance launch. Both removed;
     the script now installs nginx and the demo site only.
+18. **User data directory bug (30 November 2026)** — `deploy.sh`
+    ran `rm -rf 2135_mini_finance/` from *inside* that directory,
+    where the path does not exist, so the empty template directory
+    was left behind on every instance launch. The script now
+    returns to `/var/www/html` before removing it, and `unzip -o`
+    makes a re-run non-interactive.
+19. **Early validation of database credentials (30 November
+    2026)** — `RDS-USERNAME` and `RDS-PWD` now have validation
+    blocks (Aurora MySQL rules: username starts with a letter,
+    1-16 alphanumeric characters; password 8-41 characters), so a
+    bad value fails fast instead of failing the apply after ~15
+    minutes of cluster creation.
 
 Known limitations: the subnets are pinned to `us-east-1a`/`us-east-1b`
 (change them in `modules/aws-vpc/main.tf` for another region), the
