@@ -1,48 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="657" height="884" viewBox="0 0 657 884" role="img" aria-label="terraform — module files &amp; variables">
-<rect width="657" height="884" rx="10" fill="#0d1117"/>
-<rect width="657" height="36" rx="10" fill="#161b22"/>
-<rect y="26" width="657" height="10" fill="#161b22"/>
-<circle cx="24" cy="18" r="6" fill="#ff5f56"/>
-<circle cx="42" cy="18" r="6" fill="#ffbd2e"/>
-<circle cx="60" cy="18" r="6" fill="#27c93f"/>
-<text x="328" y="23" font-family="monospace" font-size="13" fill="#8b949e" text-anchor="middle">terraform — module files &amp; variables</text>
-<text font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14">
-<tspan x="18" y="56" fill="#58a6ff" font-weight="bold">$&#160;find&#160;modules&#160;-name&#160;'*.tf'&#160;|&#160;sort</tspan>
-<tspan x="18" y="78" fill="#c9d1d9">modules/alb-tg/gather.tf</tspan>
-<tspan x="18" y="100" fill="#c9d1d9">modules/alb-tg/main.tf</tspan>
-<tspan x="18" y="122" fill="#c9d1d9">modules/alb-tg/outputs.tf</tspan>
-<tspan x="18" y="144" fill="#c9d1d9">modules/alb-tg/variables.tf</tspan>
-<tspan x="18" y="166" fill="#c9d1d9">modules/aws-autoscaling/gather.tf</tspan>
-<tspan x="18" y="188" fill="#c9d1d9">modules/aws-autoscaling/main.tf</tspan>
-<tspan x="18" y="210" fill="#c9d1d9">modules/aws-autoscaling/outputs.tf</tspan>
-<tspan x="18" y="232" fill="#c9d1d9">modules/aws-autoscaling/variable.tf</tspan>
-<tspan x="18" y="254" fill="#c9d1d9">modules/aws-iam/iam-instance-profile.tf</tspan>
-<tspan x="18" y="276" fill="#c9d1d9">modules/aws-iam/iam-policy.tf</tspan>
-<tspan x="18" y="298" fill="#c9d1d9">modules/aws-iam/iam-role.tf</tspan>
-<tspan x="18" y="320" fill="#c9d1d9">modules/aws-iam/variables.tf</tspan>
-<tspan x="18" y="342" fill="#c9d1d9">modules/aws-rds/gather.tf</tspan>
-<tspan x="18" y="364" fill="#c9d1d9">modules/aws-rds/main.tf</tspan>
-<tspan x="18" y="386" fill="#c9d1d9">modules/aws-rds/outputs.tf</tspan>
-<tspan x="18" y="408" fill="#c9d1d9">modules/aws-rds/variables.tf</tspan>
-<tspan x="18" y="430" fill="#c9d1d9">modules/aws-vpc/main.tf</tspan>
-<tspan x="18" y="452" fill="#c9d1d9">modules/aws-vpc/outputs.tf</tspan>
-<tspan x="18" y="474" fill="#c9d1d9">modules/aws-vpc/variables.tf</tspan>
-<tspan x="18" y="496" fill="#c9d1d9">modules/aws-waf-cdn-acm-route53/acm.tf</tspan>
-<tspan x="18" y="518" fill="#c9d1d9">modules/aws-waf-cdn-acm-route53/cdn.tf</tspan>
-<tspan x="18" y="540" fill="#c9d1d9">modules/aws-waf-cdn-acm-route53/gather.tf</tspan>
-<tspan x="18" y="562" fill="#c9d1d9">modules/aws-waf-cdn-acm-route53/outputs.tf</tspan>
-<tspan x="18" y="584" fill="#c9d1d9">modules/aws-waf-cdn-acm-route53/route53.tf</tspan>
-<tspan x="18" y="606" fill="#c9d1d9">modules/aws-waf-cdn-acm-route53/variables.tf</tspan>
-<tspan x="18" y="628" fill="#c9d1d9">modules/aws-waf-cdn-acm-route53/waf.tf</tspan>
-<tspan x="18" y="650" fill="#c9d1d9">modules/monitoring/main.tf</tspan>
-<tspan x="18" y="672" fill="#c9d1d9">modules/monitoring/outputs.tf</tspan>
-<tspan x="18" y="694" fill="#c9d1d9">modules/monitoring/variables.tf</tspan>
-<tspan x="18" y="716" fill="#c9d1d9">modules/security-group/gather.tf</tspan>
-<tspan x="18" y="738" fill="#c9d1d9">modules/security-group/main.tf</tspan>
-<tspan x="18" y="760" fill="#c9d1d9">modules/security-group/variable.tf</tspan>
-<tspan x="18" y="782" fill="#c9d1d9"></tspan>
-<tspan x="18" y="804" fill="#58a6ff" font-weight="bold">$&#160;grep&#160;-rh&#160;'^variable'&#160;--include='*.tf'&#160;.&#160;--exclude-dir=.terraform&#160;|&#160;wc&#160;-l</tspan>
-<tspan x="18" y="826" fill="#c9d1d9">98</tspan>
-<tspan x="18" y="848" fill="#c9d1d9">variables&#160;declared&#160;across&#160;root&#160;and&#160;all&#160;modules</tspan>
-</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="841" viewBox="0 0 1080 841" role="img" aria-label="terraform — module files &amp; variables">
+<rect width="1080" height="841" rx="10" fill="#0d1117"/>
+<rect width="1080" height="38" rx="10" fill="#161b22"/>
+<rect y="28" width="1080" height="10" fill="#161b22"/>
+<circle cx="22" cy="19" r="6" fill="#ff5f56"/>
+<circle cx="42" cy="19" r="6" fill="#ffbd2e"/>
+<circle cx="62" cy="19" r="6" fill="#27c93f"/>
+<text x="94" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#8b949e">terraform — module files &amp; variables</text>
+<text x="22" y="59" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee787" font-weight="bold">$</text><text x="38" y="59" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#e6edf3" font-weight="bold">find modules -name '*.tf' | sort</text>
+<text x="22" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/alb-tg/gather.tf</text>
+<text x="22" y="101" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/alb-tg/main.tf</text>
+<text x="22" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/alb-tg/outputs.tf</text>
+<text x="22" y="143" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/alb-tg/variables.tf</text>
+<text x="22" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-autoscaling/gather.tf</text>
+<text x="22" y="185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-autoscaling/main.tf</text>
+<text x="22" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-autoscaling/outputs.tf</text>
+<text x="22" y="227" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-autoscaling/variable.tf</text>
+<text x="22" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-iam/iam-instance-profile.tf</text>
+<text x="22" y="269" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-iam/iam-policy.tf</text>
+<text x="22" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-iam/iam-role.tf</text>
+<text x="22" y="311" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-iam/variables.tf</text>
+<text x="22" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-rds/gather.tf</text>
+<text x="22" y="353" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-rds/main.tf</text>
+<text x="22" y="374" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-rds/outputs.tf</text>
+<text x="22" y="395" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-rds/variables.tf</text>
+<text x="22" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-vpc/main.tf</text>
+<text x="22" y="437" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-vpc/outputs.tf</text>
+<text x="22" y="458" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-vpc/variables.tf</text>
+<text x="22" y="479" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-waf-cdn-acm-route53/acm.tf</text>
+<text x="22" y="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-waf-cdn-acm-route53/cdn.tf</text>
+<text x="22" y="521" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-waf-cdn-acm-route53/gather.tf</text>
+<text x="22" y="542" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-waf-cdn-acm-route53/outputs.tf</text>
+<text x="22" y="563" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-waf-cdn-acm-route53/route53.tf</text>
+<text x="22" y="584" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-waf-cdn-acm-route53/variables.tf</text>
+<text x="22" y="605" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/aws-waf-cdn-acm-route53/waf.tf</text>
+<text x="22" y="626" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/monitoring/main.tf</text>
+<text x="22" y="647" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/monitoring/outputs.tf</text>
+<text x="22" y="668" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/monitoring/variables.tf</text>
+<text x="22" y="689" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/security-group/gather.tf</text>
+<text x="22" y="710" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/security-group/main.tf</text>
+<text x="22" y="731" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">modules/security-group/variable.tf</text>
+<text x="22" y="752" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9"> </text>
+<text x="22" y="773" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee787" font-weight="bold">$</text><text x="38" y="773" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#e6edf3" font-weight="bold">grep -rh '^variable' --include='*.tf' . --exclude-dir=.terraform | wc -l</text>
+<text x="22" y="794" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">98</text>
+<text x="22" y="815" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c9d1d9">variables declared across root and all modules</text>
 </svg>
