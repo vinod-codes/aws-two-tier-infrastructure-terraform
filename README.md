@@ -14,19 +14,19 @@ on its own.
 > **Status: not deployed.** The code has been validated locally with
 > `terraform fmt`, `terraform init -backend=false` and
 > `terraform validate` (Terraform 1.17.3, AWS provider
-> 5.100.0, checked 5 December 2026). No AWS resources have been
+> 5.100.0, checked 6 December 2026). No AWS resources have been
 > created and no `terraform apply` has been run from this project.
 > The cost figures below are estimates for a real deployment.
 
 > **Provider version note:** AWS provider 6.x is the current major
-> line (latest 6.75.0, re-checked 5 December 2026; 6.0 went GA on 18 June 2025)
+> line (latest 6.75.0, re-checked 6 December 2026; 6.0 went GA on 18 June 2025)
 > and 5.x now receives security fixes only. Terraform 1.17.3 is the
 > latest CLI release (2 December 2026; dependency updates and a Go
 > 1.26.11 rebuild only), and this project now validates on the local
 > 1.17.3 binary. This project deliberately stays on `~> 5.0` (5.100.0)
 > for now: the 6.x upgrade has breaking changes and cannot be verified
 > here without running a plan against real AWS credentials. All eight
-> modules re-validated clean under provider 6.74.0 on 5 December 2026,
+> modules re-validated clean under provider 6.74.0 on 6 December 2026,
 > which lowers the upgrade risk, but a real plan is still the missing
 > check. Upgrading the pin is a separate, planned task, not part of
 > this validation pass.
@@ -215,7 +215,7 @@ unhealthy, the most common cause is the user data script still running
 
 ## Screenshots
 
-Real terminal output from local runs on 5 December 2026 — no
+Real terminal output from local runs on 6 December 2026 — no
 `terraform plan` or `apply` has been run (no AWS credentials here),
 and there are no AWS console screenshots for the same reason. The
 screenshots below are rendered from the verbatim output of the
