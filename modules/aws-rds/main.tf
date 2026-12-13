@@ -5,7 +5,10 @@ resource "aws_db_subnet_group" "db_subnet_group" {
 }
 
 
-# Creating Aurora RDS Cluster, username and password used only for practice, otherwise follow DevOps best practices to keep it secret
+# Creating Aurora RDS Cluster. The master password arrives through the
+# sensitive rds-pwd variable (no default, length-validated in the root
+# variables.tf); supply it with TF_VAR_RDS-PWD or a local, uncommitted
+# terraform.tfvars — never commit a real value.
 resource "aws_rds_cluster" "aurora_cluster" {
   cluster_identifier = "aurora-cluster"
   engine             = "aurora-mysql"
@@ -17,11 +20,20 @@ resource "aws_rds_cluster" "aurora_cluster" {
   master_password         = var.rds-pwd
   backup_retention_period = 7
   preferred_backup_window = "07:00-09:00"
-  skip_final_snapshot     = true
-  database_name           = var.db-name
-  port                    = 3306
-  db_subnet_group_name    = aws_db_subnet_group.db_subnet_group.name
-  vpc_security_group_ids  = [data.aws_security_group.db-sg.id]
+  # Demo teardown stays one command: no deletion protection and no final
+  # snapshot, so `terraform destroy` never blocks on this cluster. Turn
+  # both on before using this module for data you care about.
+  skip_final_snapshot = true
+  # Ship the error and slow-query logs to CloudWatch so database
+  # problems are visible next to the ALB/ASG alarms. (The audit log is
+  # left off: it needs a cluster parameter group with advanced auditing
+  # enabled, which this module does not create.)
+  enabled_cloudwatch_logs_exports = ["error", "slowquery"]
+  copy_tags_to_snapshot           = true
+  database_name                   = var.db-name
+  port                            = 3306
+  db_subnet_group_name            = aws_db_subnet_group.db_subnet_group.name
+  vpc_security_group_ids          = [data.aws_security_group.db-sg.id]
   # FIX: encryption at rest was not enabled in the reference.
   storage_encrypted = true
   tags = {
@@ -40,15 +52,19 @@ resource "aws_rds_cluster_instance" "primary_instance" {
   instance_class = "db.t3.medium"
   engine         = aws_rds_cluster.aurora_cluster.engine
   engine_version = aws_rds_cluster.aurora_cluster.engine_version
+  # Take minor engine upgrades automatically in the maintenance window
+  # instead of drifting behind on security patches.
+  auto_minor_version_upgrade = true
 }
 
 # Creating RDS Read Replica Instance
 resource "aws_rds_cluster_instance" "read_replica_instance" {
-  count              = 1
-  cluster_identifier = aws_rds_cluster.aurora_cluster.id
-  identifier         = "read-replica-instance-${count.index}"
-  instance_class     = "db.t3.medium"
-  engine             = aws_rds_cluster.aurora_cluster.engine
+  count                      = 1
+  cluster_identifier         = aws_rds_cluster.aurora_cluster.id
+  identifier                 = "read-replica-instance-${count.index}"
+  instance_class             = "db.t3.medium"
+  engine                     = aws_rds_cluster.aurora_cluster.engine
+  auto_minor_version_upgrade = true
 
   depends_on = [aws_rds_cluster_instance.primary_instance]
 }
