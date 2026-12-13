@@ -1,10 +1,33 @@
 # Creating Launch template for Web tier AutoScaling Group
 resource "aws_launch_template" "Web-LC" {
-  name          = var.launch-template-name
-  image_id      = data.aws_ami.ami.image_id
-  instance_type = "t2.micro"
+  name     = var.launch-template-name
+  image_id = data.aws_ami.ami.image_id
+  # t3.micro replaces the older-generation t2.micro at the same size:
+  # better baseline CPU performance for a similar hourly price.
+  instance_type = "t3.micro"
 
   vpc_security_group_ids = [data.aws_security_group.web-sg.id]
+
+  # Require IMDSv2 session tokens: IMDSv1 lets any process (or SSRF bug)
+  # read instance credentials with a plain GET. The hop limit of 1 keeps
+  # metadata responses on the instance itself.
+  metadata_options {
+    http_endpoint               = "enabled"
+    http_tokens                 = "required"
+    http_put_response_hop_limit = 1
+  }
+
+  # Encrypt the root volume. The reference left root volumes on the
+  # account default, which is unencrypted unless the account opted in.
+  block_device_mappings {
+    device_name = "/dev/sda1"
+
+    ebs {
+      encrypted             = true
+      volume_type           = "gp3"
+      delete_on_termination = true
+    }
+  }
 
   # FIX: the reference created the IAM instance profile but never
   # attached it to the launch template, so instances had no SSM role.
@@ -32,6 +55,18 @@ resource "aws_autoscaling_group" "Web-ASG" {
   health_check_grace_period = 300
   target_group_arns         = [data.aws_lb_target_group.tg.arn]
   force_delete              = true
+
+  # Roll instances onto a new launch-template version (new AMI, user
+  # data or instance type) instead of leaving old instances running
+  # until they happen to be replaced.
+  instance_refresh {
+    strategy = "Rolling"
+
+    preferences {
+      min_healthy_percentage = 50
+      instance_warmup        = 300
+    }
+  }
   tag {
     key                 = "Name"
     value               = "Web-ASG"

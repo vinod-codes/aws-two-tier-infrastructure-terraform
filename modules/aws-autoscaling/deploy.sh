@@ -3,13 +3,13 @@
 # The database is Aurora (RDS) — nothing database-related is installed
 # here. No full OS upgrade: it slows every instance launch and can fail
 # on package locks.
-set -e
+set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive
 
-apt-get update -y
-apt-get -y install nginx
+apt-get update
+apt-get -y install nginx unzip
 cd /var/www/html
-wget https://www.tooplate.com/zip-templates/2135_mini_finance.zip
-apt-get -y install unzip
+wget --tries=3 https://www.tooplate.com/zip-templates/2135_mini_finance.zip
 unzip -o 2135_mini_finance.zip
 rm -rf 2135_mini_finance.zip index.nginx-debian.html
 cd 2135_mini_finance/
@@ -20,5 +20,8 @@ mv * ../
 # was left behind on every instance launch.
 cd ..
 rm -rf 2135_mini_finance/
+# Fail the boot script loudly on a broken nginx config instead of
+# restarting into a dead web server that only the ALB health check sees.
+nginx -t
 systemctl enable nginx
 systemctl restart nginx
