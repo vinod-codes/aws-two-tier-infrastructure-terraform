@@ -1,6 +1,6 @@
 # Two-Tier AWS Infrastructure with Terraform
 
-![Terraform](https://img.shields.io/badge/terraform-%3E%3D1.5.0-7B42BC?logo=terraform&logoColor=white)
+![Terraform](https://img.shields.io/badge/terraform-%3E%3D1.11.0-7B42BC?logo=terraform&logoColor=white)
 ![AWS provider](https://img.shields.io/badge/AWS%20provider-%7E%3E%205.0-FF9900?logo=amazonaws&logoColor=white)
 ![Validate](https://img.shields.io/badge/terraform%20validate-passing-brightgreen)
 ![Status](https://img.shields.io/badge/status-not%20deployed-yellow)
@@ -29,29 +29,32 @@ on its own.
 > modules re-validated clean under provider 6.74.0 on 8 December 2026,
 > which lowers the upgrade risk, but a real plan is still the missing
 > check. Upgrading the pin is a separate, planned task, not part of
-> this validation pass.
+> this validation pass. HashiCorp bulletin HCSEC-2026-64 (7 December
+> 2026) also advises pausing automatic Terraform/provider upgrades
+> while its CI investigation runs, so do not run
+> `terraform init -upgrade` until HashiCorp clears it.
 
 ## Architecture
 
 ```mermaid
 flowchart TB
-    User((User)) --> CF[CloudFront CDN + WAF]
-    User --> ALB[Application Load Balancer]
+    User((User)) --> CF["CloudFront CDN + WAF"]
+    User --> ALB["Application Load Balancer"]
     CF --> ALB
-    ALB --> ASG[Auto Scaling Group\nEC2 t2.micro x 2-4\nnginx web servers]
-    ASG --> RDS[(Aurora MySQL\nwriter + read replica)]
-    subgraph VPC [VPC 10.0.0.0/16]
-        subgraph Public [Public subnets 10.0.1.0/24, 10.0.2.0/24]
+    ALB --> ASG["Auto Scaling Group<br/>EC2 t3.micro x 2-4<br/>nginx web servers"]
+    ASG --> RDS[("Aurora MySQL<br/>writer + read replica")]
+    subgraph VPC["VPC 10.0.0.0/16"]
+        subgraph Public["Public subnets 10.0.1.0/24, 10.0.2.0/24"]
             ALB
             ASG
-            NAT1[NAT Gateway 1]
-            NAT2[NAT Gateway 2]
+            NAT1["NAT Gateway 1"]
+            NAT2["NAT Gateway 2"]
         end
-        subgraph Private [Private subnets 10.0.3.0/24, 10.0.4.0/24]
+        subgraph Private["Private subnets 10.0.3.0/24, 10.0.4.0/24"]
             RDS
         end
     end
-    ASG -. "SSM Session Manager" .-> SSM[IAM role for EC2]
+    ASG -. "SSM Session Manager" .-> SSM["IAM role for EC2"]
 ```
 
 ```
@@ -94,7 +97,7 @@ database. The database can never be reached directly from the internet.
 | NAT Gateway (x2) | Outbound internet for the private subnets (one per AZ) |
 | Application Load Balancer | Distributes HTTP traffic, health-checks instances |
 | Auto Scaling Group + Launch Template | 2-4 EC2 instances, CPU-based scaling |
-| EC2 (t2.micro, Ubuntu 22.04) | Web servers running nginx |
+| EC2 (t3.micro, Ubuntu 24.04) | Web servers running nginx (IMDSv2 required, encrypted root volume) |
 | Aurora MySQL | Managed database cluster, writer + read replica |
 | IAM role / instance profile | Lets EC2 use SSM Session Manager (no SSH keys needed) |
 | CloudWatch | CPU alarms that drive scaling, plus ASG/ALB health alarms |
@@ -108,7 +111,7 @@ database. The database can never be reached directly from the internet.
 |-- main.tf                  # Provider, module wiring, optional CDN module
 |-- variables.tf             # All inputs (typed, with defaults)
 |-- outputs.tf               # VPC id, ALB DNS name, RDS endpoint, ASG name
-|-- versions.tf              # Terraform >= 1.5, AWS provider ~> 5.0
+|-- versions.tf              # Terraform >= 1.11, AWS provider ~> 5.0
 |-- backend.tf               # Local state by default, S3 example commented
 |-- terraform.tfvars.example # Copy to terraform.tfvars, fill in the password
 |-- modules/
@@ -135,21 +138,30 @@ database. The database can never be reached directly from the internet.
 - **security-group** — three security groups. The ALB group allows
   80/443 from the internet. The web tier group allows 80/443 **only
   from the ALB security group**. The database group allows MySQL 3306
-  **only from the web tier group**. No SSH port is opened anywhere;
-  instances are managed through SSM Session Manager.
+  **only from the web tier group**. Egress is least-privilege too: the
+  ALB reaches only the VPC on web ports, the web tier reaches package
+  repositories, AWS endpoints, the database, DNS and NTP, and the
+  database tier initiates no outbound connections at all. No SSH port
+  is opened anywhere; instances are managed through SSM Session
+  Manager.
 - **aws-rds** — an Aurora MySQL cluster (`8.0.mysql_aurora.3.10.6`,
   the LTS release)
   with a writer and one read replica on `db.t3.medium`, storage
-  encrypted, 7-day backups, in the private subnets.
-- **alb-tg** — the Application Load Balancer, its target group
-  (health check on `/` every 10 seconds) and the port 80 listener.
+  encrypted, 7-day backups, error and slow-query logs exported to
+  CloudWatch, automatic minor upgrades, in the private subnets.
+- **alb-tg** — the Application Load Balancer (invalid headers dropped,
+  strictest desync mitigation), its target group (health check on `/`
+  every 10 seconds, only HTTP 200 counts as healthy) and the port 80
+  listener.
 - **aws-iam** — an EC2 role with the SSM permissions from the
   `AmazonSSMManagedInstanceCore` policy set, plus the instance profile
   the launch template attaches.
-- **aws-autoscaling** — the launch template (Ubuntu 22.04 AMI looked
-  up by name, `t2.micro`, user data from `deploy.sh`) and the Auto
-  Scaling Group (min 2, max 4, ELB health checks), with step-scaling
-  policies driven by CloudWatch CPU alarms.
+- **aws-autoscaling** — the launch template (Ubuntu 24.04 AMI looked
+  up by name from Canonical, `t3.micro`, IMDSv2 required, encrypted
+  gp3 root volume, user data from `deploy.sh`) and the Auto Scaling
+  Group (min 2, max 4, ELB health checks, rolling instance refresh on
+  launch-template changes), with step-scaling policies driven by
+  CloudWatch CPU alarms.
 - **aws-waf-cdn-acm-route53** — optional. A WAF web ACL (managed
   Anonymous IP List rule), a CloudFront distribution in front of the
   ALB, an ACM certificate and Route 53 records. Only created when
@@ -161,7 +173,7 @@ database. The database can never be reached directly from the internet.
 
 ## Prerequisites
 
-- Terraform >= 1.5.0
+- Terraform >= 1.11.0 (the documented S3 backend uses the native lockfile)
 - AWS CLI configured with credentials that can create VPC, EC2, RDS,
   IAM, ELB, CloudWatch, SNS and (optionally) CloudFront/WAF/Route 53
   resources — `aws sts get-caller-identity` should succeed
@@ -281,7 +293,7 @@ commands shown.
 | NAT Gateway x2 | ~$66 / month ($0.045/hr each) + $0.045/GB processed |
 | Aurora MySQL db.t3.medium x2 (writer + replica) | ~$120 / month (~$0.082/hr each) + storage ~$0.10/GB-month |
 | Application Load Balancer | ~$16 / month + LCU usage |
-| EC2 t2.micro x2 (ASG min) | ~$17 / month (free-tier eligible on new accounts) |
+| EC2 t3.micro x2 (ASG min) | ~$15 / month (free-tier eligible on new accounts) |
 | CloudWatch alarms | First 10 standard alarms are free |
 | SNS email notifications | Pennies at learning scale |
 | **Total, core stack** | **~$220 / month if left running** |
