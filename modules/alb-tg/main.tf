@@ -1,11 +1,17 @@
 # Creating ALB for Web Tier
 resource "aws_lb" "web-elb" {
-  name                       = var.alb-name
-  internal                   = false
-  load_balancer_type         = "application"
-  subnets                    = [data.aws_subnet.public-subnet1.id, data.aws_subnet.public-subnet2.id]
-  security_groups            = [data.aws_security_group.web-alb-sg.id]
-  ip_address_type            = "ipv4"
+  name               = var.alb-name
+  internal           = false
+  load_balancer_type = "application"
+  subnets            = [data.aws_subnet.public-subnet1.id, data.aws_subnet.public-subnet2.id]
+  security_groups    = [data.aws_security_group.web-alb-sg.id]
+  ip_address_type    = "ipv4"
+  # Drop malformed headers instead of forwarding them to the web tier,
+  # and use the strictest HTTP desync mitigation. Access logs stay off:
+  # they need an S3 bucket, which this demo stack does not create.
+  drop_invalid_header_fields = true
+  enable_http2               = true
+  desync_mitigation_mode     = "strictest"
   enable_deletion_protection = false
   tags = {
     Name = var.alb-name
@@ -23,6 +29,9 @@ resource "aws_lb_target_group" "web-tg" {
     timeout             = 5
     healthy_threshold   = 5
     unhealthy_threshold = 2
+    # Only a real 200 from nginx counts as healthy; a redirect or error
+    # page must not keep a broken target in rotation.
+    matcher = "200"
   }
   target_type = "instance"
   port        = 80
