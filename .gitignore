@@ -17,3 +17,10 @@ override.tf.json
 
 # Local test / validation scratch
 .terraform-plugin-cache/
+
+# Secrets / environment (never commit real credentials)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
