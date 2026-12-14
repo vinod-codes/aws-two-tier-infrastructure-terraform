@@ -14,12 +14,12 @@ on its own.
 > **Status: not deployed.** The code has been validated locally with
 > `terraform fmt`, `terraform init -backend=false` and
 > `terraform validate` (Terraform 1.17.3, AWS provider
-> 5.100.0, checked 8 December 2026). No AWS resources have been
+> 5.100.0, checked 14 December 2026). No AWS resources have been
 > created and no `terraform apply` has been run from this project.
 > The cost figures below are estimates for a real deployment.
 
 > **Provider version note:** AWS provider 6.x is the current major
-> line (latest 6.75.0, re-checked 8 December 2026; 6.0 went GA on 18 June 2025)
+> line (latest 6.75.0, re-checked 14 December 2026; 6.0 went GA on 18 June 2025)
 > and 5.x now receives security fixes only. Terraform 1.17.3 is the
 > latest CLI release (2 December 2026; dependency updates and a Go
 > 1.26.11 rebuild only), and this project now validates on the local
@@ -134,7 +134,13 @@ database. The database can never be reached directly from the internet.
 - **aws-vpc** — the network. One VPC, two public and two private
   subnets across `us-east-1a` and `us-east-1b`, an Internet Gateway,
   two NAT Gateways (one per AZ) and four route tables. Each private
-  subnet routes through the NAT Gateway in its own AZ.
+  subnet routes through the NAT Gateway in its own AZ. VPC flow logs
+  (ALL traffic, 60-second aggregation) go to a CloudWatch log group
+  with 30-day retention, so accepted and rejected traffic can be
+  checked instead of guessed at when debugging security groups; set
+  `enable-vpc-flow-logs = false` to skip them. CIDR inputs are
+  validated, so a malformed CIDR fails at plan time with a clear
+  message instead of an AWS API error.
 - **security-group** — three security groups. The ALB group allows
   80/443 from the internet. The web tier group allows 80/443 **only
   from the ALB security group**. The database group allows MySQL 3306
