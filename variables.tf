@@ -21,6 +21,11 @@ variable "ALARM-EMAIL" {
   description = "Email address for CloudWatch alarm notifications. Leave empty to skip the email subscription."
   type        = string
   default     = ""
+
+  validation {
+    condition     = var.ALARM-EMAIL == "" || can(regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", var.ALARM-EMAIL))
+    error_message = "ALARM-EMAIL must be empty or a valid email address; a malformed address would only fail when SNS tries to create the subscription."
+  }
 }
 
 # VPC
