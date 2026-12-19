@@ -11,6 +11,20 @@ resource "aws_vpc" "vpc" {
   }
 }
 
+# Every VPC ships with a default security group that allows all
+# traffic between its members and all egress. Nothing in this stack
+# uses it (each tier has its own group from the security-group
+# module), so lock it down to no rules at all: an instance launched
+# without an explicit group then gets no network access instead of
+# silently inheriting permissive rules.
+resource "aws_default_security_group" "default" {
+  vpc_id = aws_vpc.vpc.id
+
+  tags = {
+    Name = "${var.vpc-name}-default-sg-locked-down"
+  }
+}
+
 # Creating Internet Gateway
 resource "aws_internet_gateway" "igw" {
   vpc_id = aws_vpc.vpc.id
