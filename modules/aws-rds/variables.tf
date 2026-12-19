@@ -38,3 +38,9 @@ variable "rds-name" {
   description = "Name tag for the Aurora cluster."
   type        = string
 }
+
+variable "deletion-protection" {
+  description = "Block deletion of the Aurora cluster. Defaults to false so the demo stack tears down with one destroy; set true before storing data you care about."
+  type        = bool
+  default     = false
+}

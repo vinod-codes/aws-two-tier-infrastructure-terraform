@@ -20,10 +20,21 @@ resource "aws_rds_cluster" "aurora_cluster" {
   master_password         = var.rds-pwd
   backup_retention_period = 7
   preferred_backup_window = "07:00-09:00"
-  # Demo teardown stays one command: no deletion protection and no final
-  # snapshot, so `terraform destroy` never blocks on this cluster. Turn
-  # both on before using this module for data you care about.
+  # Maintenance (minor upgrades, patches) runs in a fixed weekly
+  # window instead of whenever AWS picks, and never overlaps the
+  # backup window above.
+  preferred_maintenance_window = "sun:09:30-sun:10:30"
+  # Demo teardown stays one command: deletion protection defaults
+  # off and no final snapshot is taken, so `terraform destroy` never
+  # blocks on this cluster. Set deletion-protection = true (and
+  # reconsider skip_final_snapshot) before using this module for
+  # data you care about.
+  deletion_protection = var.deletion-protection
   skip_final_snapshot = true
+  # Allow IAM-based database authentication alongside the master
+  # password, so application users can be issued short-lived tokens
+  # instead of shared static credentials.
+  iam_database_authentication_enabled = true
   # Ship the error and slow-query logs to CloudWatch so database
   # problems are visible next to the ALB/ASG alarms. (The audit log is
   # left off: it needs a cluster parameter group with advanced auditing
