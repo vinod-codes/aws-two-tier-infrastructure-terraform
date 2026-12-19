@@ -14,7 +14,7 @@ on its own.
 > **Status: not deployed.** The code has been validated locally with
 > `terraform fmt`, `terraform init -backend=false` and
 > `terraform validate` (Terraform 1.17.3, AWS provider
-> 5.100.0, checked 14 December 2026). No AWS resources have been
+> 5.100.0, re-checked 19 December 2026). No AWS resources have been
 > created and no `terraform apply` has been run from this project.
 > The cost figures below are estimates for a real deployment.
 
@@ -138,7 +138,9 @@ database. The database can never be reached directly from the internet.
   (ALL traffic, 60-second aggregation) go to a CloudWatch log group
   with 30-day retention, so accepted and rejected traffic can be
   checked instead of guessed at when debugging security groups; set
-  `enable-vpc-flow-logs = false` to skip them. CIDR inputs are
+  `enable-vpc-flow-logs = false` to skip them. The VPC default security
+  group is locked down to no rules, so an instance launched without an
+  explicit group gets no network access instead of permissive defaults. CIDR inputs are
   validated, so a malformed CIDR fails at plan time with a clear
   message instead of an AWS API error.
 - **security-group** — three security groups. The ALB group allows
@@ -153,11 +155,15 @@ database. The database can never be reached directly from the internet.
 - **aws-rds** — an Aurora MySQL cluster (`8.0.mysql_aurora.3.10.6`,
   the LTS release)
   with a writer and one read replica on `db.t3.medium`, storage
-  encrypted, 7-day backups, error and slow-query logs exported to
-  CloudWatch, automatic minor upgrades, in the private subnets.
+  encrypted, 7-day backups, a fixed weekly maintenance window, error
+  and slow-query logs exported to CloudWatch, automatic minor upgrades,
+  IAM database authentication enabled, in the private subnets. Deletion
+  protection is a module variable (`deletion-protection`, default off so
+  the demo tears down with one destroy).
 - **alb-tg** — the Application Load Balancer (invalid headers dropped,
   strictest desync mitigation), its target group (health check on `/`
-  every 10 seconds, only HTTP 200 counts as healthy) and the port 80
+  every 10 seconds, only HTTP 200 counts as healthy, 30-second
+  deregistration delay so rolling deploys drain fast) and the port 80
   listener.
 - **aws-iam** — an EC2 role with the SSM permissions from the
   `AmazonSSMManagedInstanceCore` policy set, plus the instance profile
@@ -166,16 +172,18 @@ database. The database can never be reached directly from the internet.
   up by name from Canonical, `t3.micro`, IMDSv2 required, encrypted
   gp3 root volume, user data from `deploy.sh`) and the Auto Scaling
   Group (min 2, max 4, ELB health checks, rolling instance refresh on
-  launch-template changes), with step-scaling policies driven by
-  CloudWatch CPU alarms.
+  launch-template changes, ASG group metrics published to CloudWatch),
+  with step-scaling policies driven by CloudWatch CPU alarms.
 - **aws-waf-cdn-acm-route53** — optional. A WAF web ACL (managed
   Anonymous IP List rule), a CloudFront distribution in front of the
   ALB, an ACM certificate and Route 53 records. Only created when
   `ENABLE-CDN-WAF = true`, because it needs a real registered domain
   with a Route 53 hosted zone.
 - **monitoring** — a CloudWatch log group, a high-CPU alarm for the
-  ASG, an unhealthy-host alarm for the target group, and an SNS topic
-  that emails you when an alarm fires (only when `ALARM-EMAIL` is set).
+  ASG, an unhealthy-host alarm and a target-5xx alarm for the load
+  balancer, and an SNS topic (encrypted at rest with the AWS-managed
+  SNS key) that emails you when an alarm fires (only when
+  `ALARM-EMAIL` is set).
 
 ## Prerequisites
 
@@ -233,7 +241,7 @@ unhealthy, the most common cause is the user data script still running
 
 ## Screenshots
 
-Real terminal output from local runs on 8 December 2026 — no
+Real terminal output from local runs on 19 December 2026 — no
 `terraform plan` or `apply` has been run (no AWS credentials here),
 and there are no AWS console screenshots for the same reason. The
 screenshots below are rendered from the verbatim output of the
@@ -259,8 +267,9 @@ commands shown.
 
 - The Auto Scaling Group scales on CPU: +1 instance at >= 70% CPU
   for 2 x 2 minutes, -1 at <= 50%.
-- The monitoring module adds a high-CPU alarm (70%, 2 x 5 minutes)
-  and an unhealthy-host alarm (1 or more unhealthy targets), both
+- The monitoring module adds a high-CPU alarm (70%, 2 x 5 minutes),
+  an unhealthy-host alarm (1 or more unhealthy targets) and a
+  target-5xx alarm (5 or more target 5xx responses in a minute), all
   notifying the SNS topic.
 - Set `ALARM-EMAIL` in `terraform.tfvars` to get those alarms by email.
   If it is empty, no email subscription is created.
@@ -407,6 +416,10 @@ Auto Scaling Group runs in the public subnets (as in the reference —
 a stricter layout would put it in the private subnets), and
 `terraform plan`/`apply` have not been run here because no AWS
 credentials were available in this environment.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
 
 ## Author
 
