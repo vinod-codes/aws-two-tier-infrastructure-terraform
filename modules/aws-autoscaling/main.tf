@@ -56,6 +56,20 @@ resource "aws_autoscaling_group" "Web-ASG" {
   target_group_arns         = [data.aws_lb_target_group.tg.arn]
   force_delete              = true
 
+  # Publish ASG group metrics to CloudWatch (in-service/pending/
+  # terminating counts). Without them the monitoring module's alarms
+  # see instance CPU but nothing about fleet size during scaling
+  # events, which is exactly when the numbers matter.
+  enabled_metrics = [
+    "GroupMinSize",
+    "GroupMaxSize",
+    "GroupDesiredCapacity",
+    "GroupInServiceInstances",
+    "GroupPendingInstances",
+    "GroupTerminatingInstances",
+    "GroupTotalInstances",
+  ]
+
   # Roll instances onto a new launch-template version (new AMI, user
   # data or instance type) instead of leaving old instances running
   # until they happen to be replaced.
