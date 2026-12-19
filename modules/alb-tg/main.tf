@@ -37,6 +37,11 @@ resource "aws_lb_target_group" "web-tg" {
   port        = 80
   protocol    = "HTTP"
   vpc_id      = data.aws_vpc.vpc.id
+  # 30s instead of the 300s default: web requests here finish in
+  # well under a second, so a deregistering target (instance refresh,
+  # scale-in) does not need five minutes to drain. The shorter delay
+  # keeps rolling deploys and instance replacements fast.
+  deregistration_delay = 30
 
   tags = {
     Name = var.tg-name
