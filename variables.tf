@@ -195,6 +195,11 @@ variable "DB-NAME" {
   description = "Name of the initial database created on the Aurora cluster."
   type        = string
   default     = "mydb"
+
+  validation {
+    condition     = can(regex("^[a-zA-Z][a-zA-Z0-9_]{0,63}$", var.DB-NAME))
+    error_message = "DB-NAME must start with a letter and be 1-64 letters, numbers or underscores (Aurora MySQL initial database name); hyphens and spaces fail only when the cluster is created."
+  }
 }
 
 variable "RDS-NAME" {
@@ -208,12 +213,22 @@ variable "TG-NAME" {
   description = "Name of the ALB target group."
   type        = string
   default     = "Web-TG"
+
+  validation {
+    condition     = can(regex("^[a-zA-Z0-9]([a-zA-Z0-9-]{0,30}[a-zA-Z0-9])?$", var.TG-NAME))
+    error_message = "TG-NAME must be 1-32 alphanumeric characters or hyphens and must not begin or end with a hyphen (AWS target group naming rule)."
+  }
 }
 
 variable "ALB-NAME" {
   description = "Name of the Application Load Balancer."
   type        = string
   default     = "Web-elb"
+
+  validation {
+    condition     = can(regex("^[a-zA-Z0-9]([a-zA-Z0-9-]{0,30}[a-zA-Z0-9])?$", var.ALB-NAME)) && !startswith(lower(var.ALB-NAME), "internal-")
+    error_message = "ALB-NAME must be 1-32 alphanumeric characters or hyphens, must not begin or end with a hyphen, and must not begin with \"internal-\" (AWS load balancer naming rule)."
+  }
 }
 
 # IAM
