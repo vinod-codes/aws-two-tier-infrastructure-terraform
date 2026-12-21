@@ -14,7 +14,7 @@ on its own.
 > **Status: not deployed.** The code has been validated locally with
 > `terraform fmt`, `terraform init -backend=false` and
 > `terraform validate` (Terraform 1.17.3, AWS provider
-> 5.100.0, re-checked 19 December 2026). No AWS resources have been
+> 5.100.0, re-checked 21 December 2026). No AWS resources have been
 > created and no `terraform apply` has been run from this project.
 > The cost figures below are estimates for a real deployment.
 
@@ -142,7 +142,11 @@ database. The database can never be reached directly from the internet.
   group is locked down to no rules, so an instance launched without an
   explicit group gets no network access instead of permissive defaults. CIDR inputs are
   validated, so a malformed CIDR fails at plan time with a clear
-  message instead of an AWS API error.
+  message instead of an AWS API error. The same plan-time validation
+  covers `DB-NAME` (Aurora MySQL initial database name rules) and
+  `ALB-NAME` / `TG-NAME` (AWS load balancer and target group naming
+  rules: 1-32 alphanumeric characters or hyphens, no leading/trailing
+  hyphen, ALB name must not begin with `internal-`).
 - **security-group** — three security groups. The ALB group allows
   80/443 from the internet. The web tier group allows 80/443 **only
   from the ALB security group**. The database group allows MySQL 3306
@@ -241,7 +245,7 @@ unhealthy, the most common cause is the user data script still running
 
 ## Screenshots
 
-Real terminal output from local runs on 19 December 2026 — no
+Real terminal output from local runs on 21 December 2026 — no
 `terraform plan` or `apply` has been run (no AWS credentials here),
 and there are no AWS console screenshots for the same reason. The
 screenshots below are rendered from the verbatim output of the
