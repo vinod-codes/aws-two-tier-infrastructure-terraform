@@ -9,6 +9,11 @@ variable "AWS-REGION" {
   description = "AWS region where all resources are created."
   type        = string
   default     = "us-east-1"
+
+  validation {
+    condition     = can(regex("^[a-z]{2}(-[a-z]+)+-[0-9]+$", var.AWS-REGION))
+    error_message = "AWS-REGION must look like an AWS region name, for example us-east-1 or ap-south-1; a typo here fails only when the provider first calls AWS."
+  }
 }
 
 variable "ENABLE-CDN-WAF" {
@@ -268,6 +273,11 @@ variable "DOMAIN-NAME" {
   description = "Registered domain name for CloudFront, ACM and Route 53. Only used when ENABLE-CDN-WAF is true. Must have a Route 53 hosted zone in this account."
   type        = string
   default     = ""
+
+  validation {
+    condition     = var.DOMAIN-NAME == "" || can(regex("^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$", var.DOMAIN-NAME))
+    error_message = "DOMAIN-NAME must be empty or a plain domain name like example.com (no scheme, no trailing dot, labels 1-63 characters and not starting or ending with a hyphen); ACM and Route 53 reject anything else late in the apply."
+  }
 }
 
 variable "CDN-NAME" {
