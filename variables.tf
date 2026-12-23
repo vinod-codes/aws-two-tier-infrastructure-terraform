@@ -241,18 +241,33 @@ variable "IAM-ROLE" {
   description = "Name of the IAM role for the EC2 instances (SSM access)."
   type        = string
   default     = "iam-role-for-ec2-SSM"
+
+  validation {
+    condition     = can(regex("^[\\w+=,.@-]{1,64}$", var.IAM-ROLE))
+    error_message = "IAM-ROLE must be 1-64 characters using only letters, numbers and _+=,.@- (IAM role naming rule)."
+  }
 }
 
 variable "IAM-POLICY" {
   description = "Name of the IAM policy attached to the EC2 role."
   type        = string
   default     = "iam-policy-for-ec2-SSM"
+
+  validation {
+    condition     = can(regex("^[\\w+=,.@-]{1,128}$", var.IAM-POLICY))
+    error_message = "IAM-POLICY must be 1-128 characters using only letters, numbers and _+=,.@- (IAM policy naming rule)."
+  }
 }
 
 variable "INSTANCE-PROFILE-NAME" {
   description = "Name of the IAM instance profile attached to the EC2 instances."
   type        = string
   default     = "iam-instance-profile-for-ec2-SSM"
+
+  validation {
+    condition     = can(regex("^[\\w+=,.@-]{1,128}$", var.INSTANCE-PROFILE-NAME))
+    error_message = "INSTANCE-PROFILE-NAME must be 1-128 characters using only letters, numbers and _+=,.@- (IAM instance profile naming rule)."
+  }
 }
 
 # Auto Scaling
