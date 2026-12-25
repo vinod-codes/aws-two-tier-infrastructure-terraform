@@ -61,6 +61,11 @@ variable "PUBLIC-CIDR1" {
   description = "CIDR block for public subnet 1 (us-east-1a)."
   type        = string
   default     = "10.0.1.0/24"
+
+  validation {
+    condition     = can(cidrhost(var.PUBLIC-CIDR1, 0)) && cidrhost(var.PUBLIC-CIDR1, 0) == split("/", var.PUBLIC-CIDR1)[0] && tonumber(split("/", var.PUBLIC-CIDR1)[1]) >= 16 && tonumber(split("/", var.PUBLIC-CIDR1)[1]) <= 28
+    error_message = "PUBLIC-CIDR1 must be a valid IPv4 network CIDR with a /16 to /28 prefix and no host bits set, for example 10.0.1.0/24 (AWS subnet rule); a malformed CIDR otherwise fails only when AWS creates the subnet."
+  }
 }
 
 variable "PUBLIC-SUBNET1" {
@@ -73,6 +78,11 @@ variable "PUBLIC-CIDR2" {
   description = "CIDR block for public subnet 2 (us-east-1b)."
   type        = string
   default     = "10.0.2.0/24"
+
+  validation {
+    condition     = can(cidrhost(var.PUBLIC-CIDR2, 0)) && cidrhost(var.PUBLIC-CIDR2, 0) == split("/", var.PUBLIC-CIDR2)[0] && tonumber(split("/", var.PUBLIC-CIDR2)[1]) >= 16 && tonumber(split("/", var.PUBLIC-CIDR2)[1]) <= 28
+    error_message = "PUBLIC-CIDR2 must be a valid IPv4 network CIDR with a /16 to /28 prefix and no host bits set, for example 10.0.1.0/24 (AWS subnet rule); a malformed CIDR otherwise fails only when AWS creates the subnet."
+  }
 }
 
 variable "PUBLIC-SUBNET2" {
@@ -85,6 +95,11 @@ variable "PRIVATE-CIDR1" {
   description = "CIDR block for private subnet 1 (us-east-1a)."
   type        = string
   default     = "10.0.3.0/24"
+
+  validation {
+    condition     = can(cidrhost(var.PRIVATE-CIDR1, 0)) && cidrhost(var.PRIVATE-CIDR1, 0) == split("/", var.PRIVATE-CIDR1)[0] && tonumber(split("/", var.PRIVATE-CIDR1)[1]) >= 16 && tonumber(split("/", var.PRIVATE-CIDR1)[1]) <= 28
+    error_message = "PRIVATE-CIDR1 must be a valid IPv4 network CIDR with a /16 to /28 prefix and no host bits set, for example 10.0.1.0/24 (AWS subnet rule); a malformed CIDR otherwise fails only when AWS creates the subnet."
+  }
 }
 
 variable "PRIVATE-SUBNET1" {
@@ -97,6 +112,11 @@ variable "PRIVATE-CIDR2" {
   description = "CIDR block for private subnet 2 (us-east-1b)."
   type        = string
   default     = "10.0.4.0/24"
+
+  validation {
+    condition     = can(cidrhost(var.PRIVATE-CIDR2, 0)) && cidrhost(var.PRIVATE-CIDR2, 0) == split("/", var.PRIVATE-CIDR2)[0] && tonumber(split("/", var.PRIVATE-CIDR2)[1]) >= 16 && tonumber(split("/", var.PRIVATE-CIDR2)[1]) <= 28
+    error_message = "PRIVATE-CIDR2 must be a valid IPv4 network CIDR with a /16 to /28 prefix and no host bits set, for example 10.0.1.0/24 (AWS subnet rule); a malformed CIDR otherwise fails only when AWS creates the subnet."
+  }
 }
 
 variable "PRIVATE-SUBNET2" {
