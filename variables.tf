@@ -44,6 +44,11 @@ variable "VPC-CIDR" {
   description = "CIDR block for the VPC."
   type        = string
   default     = "10.0.0.0/16"
+
+  validation {
+    condition     = can(cidrhost(var.VPC-CIDR, 0)) && cidrhost(var.VPC-CIDR, 0) == split("/", var.VPC-CIDR)[0] && tonumber(split("/", var.VPC-CIDR)[1]) >= 16 && tonumber(split("/", var.VPC-CIDR)[1]) <= 28
+    error_message = "VPC-CIDR must be a valid IPv4 network CIDR with a /16 to /28 prefix and no host bits set, for example 10.0.0.0/16 (AWS VPC rule); a malformed CIDR otherwise fails only when AWS creates the VPC."
+  }
 }
 
 variable "IGW-NAME" {
