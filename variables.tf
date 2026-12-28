@@ -335,4 +335,9 @@ variable "WEB-ACL-NAME" {
   description = "Name of the WAF web ACL attached to CloudFront."
   type        = string
   default     = "Two-Tier-WAF"
+
+  validation {
+    condition     = can(regex("^[a-zA-Z0-9_-]{1,128}$", var.WEB-ACL-NAME))
+    error_message = "WEB-ACL-NAME must be 1-128 characters using only letters, numbers, hyphens and underscores (AWS WAF web ACL naming rule); anything else fails only when WAF creates the ACL."
+  }
 }
