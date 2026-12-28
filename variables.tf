@@ -300,6 +300,11 @@ variable "LAUNCH-TEMPLATE-NAME" {
   description = "Name of the launch template for the web tier."
   type        = string
   default     = "Web-template"
+
+  validation {
+    condition     = can(regex("^[a-zA-Z0-9()./_-]{3,128}$", var.LAUNCH-TEMPLATE-NAME))
+    error_message = "LAUNCH-TEMPLATE-NAME must be 3-128 characters using only letters, numbers and ()./_- (EC2 launch template naming rule); spaces or other characters fail only when AWS creates the template."
+  }
 }
 
 variable "ASG-NAME" {
