@@ -197,6 +197,11 @@ variable "SG-NAME" {
   description = "Name for the DB subnet group."
   type        = string
   default     = "two-tier-rds-sg"
+
+  validation {
+    condition     = can(regex("^[a-zA-Z][a-zA-Z0-9._ -]{0,254}$", var.SG-NAME)) && lower(var.SG-NAME) != "default"
+    error_message = "SG-NAME must start with a letter, be 1-255 letters, numbers, periods, underscores, spaces or hyphens, and must not be \"default\" (AWS DB subnet group naming rule); anything else fails only when RDS creates the subnet group."
+  }
 }
 
 variable "RDS-USERNAME" {
