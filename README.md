@@ -155,8 +155,12 @@ database. The database can never be reached directly from the internet.
   128 for the policy and instance profile), `LAUNCH-TEMPLATE-NAME`
   (EC2 rule: 3-128 characters, letters, numbers and `()./_-`) and
   `WEB-ACL-NAME` (WAF rule: 1-128 characters, letters, numbers,
-  hyphens and underscores), the last two added 28 December 2026.
-  Re-validated 28 December 2026 (root + all 8 modules,
+  hyphens and underscores), `SG-NAME` (DB subnet group rule: starts
+  with a letter, 1-255 letters, numbers, periods, underscores,
+  spaces or hyphens, never `default`) and `ASG-NAME` (Auto Scaling
+  group rule: 1-255 printable ASCII characters, no colon), the last
+  two added 31 December 2026 (20 plan-time validations in total).
+  Re-validated 31 December 2026 (root + all 8 modules,
   Terraform 1.17.3).
 - **security-group** — three security groups. The ALB group allows
   80/443 from the internet. The web tier group allows 80/443 **only
@@ -256,7 +260,7 @@ unhealthy, the most common cause is the user data script still running
 
 ## Screenshots
 
-Real terminal output from local runs on 28 December 2026 — no
+Real terminal output from local runs on 31 December 2026 — no
 `terraform plan` or `apply` has been run (no AWS credentials here),
 and there are no AWS console screenshots for the same reason. The
 screenshots below are rendered from the verbatim output of the
