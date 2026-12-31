@@ -316,6 +316,11 @@ variable "ASG-NAME" {
   description = "Name of the Auto Scaling Group."
   type        = string
   default     = "Two-Tier-ASG"
+
+  validation {
+    condition     = length(var.ASG-NAME) >= 1 && length(var.ASG-NAME) <= 255 && !strcontains(var.ASG-NAME, ":") && can(regex("^[!-~]+( [!-~]+)*$", var.ASG-NAME))
+    error_message = "ASG-NAME must be 1-255 printable ASCII characters (spaces only between words) and must not contain a colon (AWS Auto Scaling group naming rule); anything else fails only when AWS creates the group."
+  }
 }
 
 # CloudFront / Route 53 / WAF (only used when ENABLE-CDN-WAF is true)
