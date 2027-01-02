@@ -221,8 +221,8 @@ variable "RDS-PWD" {
   sensitive   = true
 
   validation {
-    condition     = length(var.RDS-PWD) >= 8 && length(var.RDS-PWD) <= 41
-    error_message = "RDS-PWD must be 8-41 characters (Aurora MySQL requirement). A bad password fails the apply after ~15 minutes of cluster creation, so it is checked here instead."
+    condition     = can(regex("^[ -~]{8,41}$", var.RDS-PWD)) && !strcontains(var.RDS-PWD, "/") && !strcontains(var.RDS-PWD, "\"") && !strcontains(var.RDS-PWD, "@")
+    error_message = "RDS-PWD must be 8-41 printable ASCII characters and must not contain /, \" or @ (Aurora MySQL master password rule). A bad password fails the apply after ~15 minutes of cluster creation, so it is checked here instead."
   }
 }
 
