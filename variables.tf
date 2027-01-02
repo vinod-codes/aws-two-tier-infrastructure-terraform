@@ -28,8 +28,8 @@ variable "ALARM-EMAIL" {
   default     = ""
 
   validation {
-    condition     = var.ALARM-EMAIL == "" || can(regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", var.ALARM-EMAIL))
-    error_message = "ALARM-EMAIL must be empty or a valid email address; a malformed address would only fail when SNS tries to create the subscription."
+    condition     = var.ALARM-EMAIL == "" || (length(var.ALARM-EMAIL) <= 254 && can(regex("^[A-Za-z0-9_%+-]+(\\.[A-Za-z0-9_%+-]+)*@[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)*\\.[A-Za-z]{2,}$", var.ALARM-EMAIL)))
+    error_message = "ALARM-EMAIL must be empty or a valid email address of at most 254 characters, with no leading, trailing or doubled dots and no hyphen-edge domain labels; a malformed address would only fail when SNS tries to create the subscription."
   }
 }
 
