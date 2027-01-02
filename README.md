@@ -159,8 +159,11 @@ database. The database can never be reached directly from the internet.
   with a letter, 1-255 letters, numbers, periods, underscores,
   spaces or hyphens, never `default`) and `ASG-NAME` (Auto Scaling
   group rule: 1-255 printable ASCII characters, no colon), the last
-  two added 31 December 2026 (20 plan-time validations in total).
-  Re-validated 31 December 2026 (root + all 8 modules,
+  two added 31 December 2026 (20 plan-time validations in total);
+  `RDS-PWD` (8-41 printable ASCII, never `/`, `"` or `@`) and
+  `ALARM-EMAIL` (no dot-edge or doubled-dot local part, no
+  hyphen-edge domain labels, at most 254 characters) were
+  strengthened 2 January 2027. Re-validated 2 January 2027 (root + all 8 modules,
   Terraform 1.17.3).
 - **security-group** — three security groups. The ALB group allows
   80/443 from the internet. The web tier group allows 80/443 **only
@@ -260,7 +263,7 @@ unhealthy, the most common cause is the user data script still running
 
 ## Screenshots
 
-Real terminal output from local runs on 31 December 2026 — no
+Real terminal output from local runs on 2 January 2027 — no
 `terraform plan` or `apply` has been run (no AWS credentials here),
 and there are no AWS console screenshots for the same reason. The
 screenshots below are rendered from the verbatim output of the
